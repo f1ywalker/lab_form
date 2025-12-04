@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="assets/styles/style.css">
+    <title>Document</title>
+</head>
+<body>
+    <header>
+        <div class="header top-header">
+            <div class="block header__block">
+                <a href="#">
+                    НАЗВАНИЕ
+                </a>
+            </div>
+            <div class="block header__block">
+                <a href="second.html">
+                    Другие работы
+                </a>
+            </div>
+        </div>
+    </header>
+    <main>
+        <div class="video-block">
+            <video class="video" controls width="1280">
+                <source src="assets/video/test.mp4" type="video/mp4" />
+                <a href="assets/video/test.mp4">MP4</a>
+              </video>
+        </div>
+        <div class="text-block">
+            <p class="text-block__text">Lorem ipsum, dolor sit amet consectetur adipisicing elit. Autem aliquid voluptatum laboriosam alias minus, consectetur exercitationem suscipit illum architecto earum accusantium quas cupiditate nostrum dolor eligendi laborum molestiae deleniti modi?
+            </p>
+        </div>
+		<form id="contact">
+  <input name="name" placeholder="Ваше имя" required>
+  <input name="email" placeholder="Email" required>
+  <textarea name="message" placeholder="Сообщение" required></textarea>
+  <button type="submit">Отправить</button>
+</form>
+
+<script>
+document.getElementById('contact').addEventListener('submit', async (e) => {
+  e.preventDefault();
+
+  const data = Object.fromEntries(new FormData(e.target).entries());
+  const text =
+    `📩 Новое сообщение:\n` +
+    `Имя: ${data.name}\n` +
+    `Email: ${data.email}\n` +
+    `Сообщение: ${data.message}`;
+
+  await fetch(`https://api.telegram.org/bot8389697683:AAEv-WoIZCrKBph58Ls6wIGuYJM0a82-G34/sendMessage`, {
+    method: 'POST',
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      chat_id: "505640835",
+      text
+    })
+  });
+
+  alert("Сообщение отправлено!");
+});
+</script>
+</script>
+    </main>
+    <footer>
+        <div class="footer">
+            <div class="block footer__block">
+                <p>Рябиченко Степан 2-МД-20</p>
+                <p>2023</p>
+            </div>
+        </div>
+    </footer>
+    
+</body>
+</html>
